@@ -222,4 +222,38 @@
     <p class="border-t border-white/20 py-4 text-center text-xs text-sky-100">&copy; 2026 Bluebird Group. All Rights Reserved.</p>
   </footer>
 
-  
+  <script>
+    // Mobile Menu Toggle
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', open);
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      if (window.innerWidth < 1024) {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }));
+
+    // Fare Estimator
+    const fleetSelect = document.getElementById('fleet-type');
+    const distanceInput = document.getElementById('distance-km');
+    const fareOutput = document.getElementById('fare-output');
+
+    function updateFare() {
+      const selected = fleetSelect.options[fleetSelect.selectedIndex];
+      const ratePerKm = Number(selected.value);
+      const baseFare = Number(selected.dataset.base);
+      const km = Math.max(1, Number(distanceInput.value) || 1);
+      const total = baseFare + (ratePerKm * km);
+      fareOutput.textContent = 'Rp ' + total.toLocaleString('id-ID');
+    }
+
+    fleetSelect.addEventListener('change', updateFare);
+    distanceInput.addEventListener('input', updateFare);
+    document.getElementById('calc-fare-btn').addEventListener('click', updateFare);
+  </script>
+</body>
+</html>
