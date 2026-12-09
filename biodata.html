@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biodata - Ida Rotua Manullang | Bluebird Group Project</title>
+  <meta name="description" content="Halaman biodata mahasiswa dan refleksi pembelajaran mata kuliah Web Development 1.">
+  <link rel="icon" href="images/logo-bluebird-group.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-[family-name:Montserrat,sans-serif] text-[#333] antialiased">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus-visible:ring-2 focus-visible:ring-[#0f5aa6]">Lewati ke konten utama</a>
+
+  <!-- HEADER (CONSISTENT ACROSS ALL 5 PAGES) -->
+  <header class="sticky top-0 z-40 bg-[#2a59a8] shadow-md">
+    <div class="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 md:h-20 lg:px-8">
+      <a href="index.html" class="rounded focus-visible:ring-2 focus-visible:ring-white">
+        <img src="images/logo-bluebird-group.svg" alt="Logo Bluebird Group" class="h-9 w-auto md:h-11">
+      </a>
+
+      <button id="menu-btn" type="button" aria-controls="menu" aria-expanded="false"
+        class="rounded p-2 text-white transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white lg:hidden">
+        <span class="sr-only">Buka menu</span>
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <nav id="menu" aria-label="Navigasi utama"
+        class="absolute left-0 top-full hidden w-full border-t border-white/20 bg-[#2a59a8] px-4 py-3 shadow-md lg:static lg:block lg:w-auto lg:border-0 lg:p-0 lg:shadow-none">
+        <ul class="flex flex-col gap-1 text-base font-semibold text-white lg:flex-row lg:items-center lg:gap-2">
+          <li><a href="index.html" class="block rounded-full px-5 py-2.5 transition duration-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white">Home</a></li>
+          <li><a href="biodata.html" aria-current="page" class="block rounded-full bg-[#0b6fc0] px-5 py-2.5 transition focus-visible:ring-2 focus-visible:ring-white">Biodata</a></li>
+          <li><a href="contact_us.html" class="block rounded-full px-5 py-2.5 transition duration-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white">Contact Us</a></li>
+          <li><a href="posts.html" class="block rounded-full px-5 py-2.5 transition duration-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white">Posts</a></li>
+          <li><a href="freepage.html" class="block rounded-full px-5 py-2.5 transition duration-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white">Free Page</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="flex-1 py-10 md:py-16">
+    <div class="mx-auto max-w-[1100px] px-4 lg:px-8">
+
+      <!-- JUDUL HALAMAN -->
+      <div class="mb-8 text-center md:text-left">
+        <span class="inline-block rounded-full bg-sky-100 px-4 py-1 text-xs font-bold uppercase tracking-wider text-[#0f5aa6]">Student Profile</span>
+        <h1 class="mt-2 text-3xl font-bold text-[#0f5aa6] md:text-4xl">Biodata &amp; Refleksi Belajar</h1>
+        <p class="mt-2 text-sm text-slate-600 md:text-base">Informasi profil mahasiswa serta catatan perjalanan selama mengikuti mata kuliah Web Development 1.</p>
+      </div>
+
+      <!-- KARTU BIODATA -->
+      <section aria-labelledby="profile-heading" class="overflow-hidden rounded-2xl bg-white shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
+        <div class="grid gap-8 p-6 md:grid-cols-3 md:p-10">
+          
+          <!-- FOTO DIRI (Pastikan nama file di folder images sesuai dengan src di bawah) -->
+          <div class="flex flex-col items-center justify-center">
+            <div class="relative h-56 w-56 overflow-hidden rounded-2xl border-4 border-[#0f5aa6]/15 bg-slate-100 shadow-md sm:h-64 sm:w-64">
+              <img src="ida-profesional.jpeg" alt="Foto profil Ida Rotua Manullang" class="h-full w-full object-cover">
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#2a59a8] px-4 py-1.5 text-xs font-semibold text-white">
+              NIM: 2581012
+            </span>
+          </div>
+
+          <!-- INFORMASI PRIBADI -->
+          <div class="md:col-span-2">
+            <h2 id="profile-heading" class="text-2xl font-bold text-[#0f5aa6]">Ida Rotua Manullang</h2>
+            <p class="mt-1 text-sm font-medium text-slate-500">Mahasiswa Fakultas Teknologi Informasi &mdash; Universitas Advent Indonesia (UNAI)</p>
+
+            <dl class="mt-6 grid gap-4 border-t border-slate-100 pt-6 sm:grid-cols-2">
+              <div class="rounded-xl bg-slate-50 p-4">
+                <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Name</dt>
+                <dd class="mt-1 font-semibold text-slate-800">Ida Rotua Manullang</dd>
+              </div>
+              <div class="rounded-xl bg-slate-50 p-4">
+                <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Student ID (NIM)</dt>
+                <dd class="mt-1 font-semibold text-slate-800">2581012</dd>
+              </div>
+              <div class="rounded-xl bg-slate-50 p-4 sm:col-span-2">
+                <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Faculty</dt>
+                <dd class="mt-1 font-semibold text-slate-800">Fakultas Teknologi Informasi (FTI) &mdash; UNAI</dd>
+              </div>
+            </dl>
+
+            <!-- HOBBIES & SKILLS -->
+            <div class="mt-6 grid gap-6 sm:grid-cols-2">
+              <div>
+                <h3 class="text-sm font-bold uppercase tracking-wide text-[#0f5aa6]">Hobbies</h3>
+                <ul class="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+                  <li class="rounded-full bg-sky-50 px-3.5 py-1.5 text-[#0f5aa6] ring-1 ring-sky-200">Baking &amp; Cooking</li>
+                  <li class="rounded-full bg-sky-50 px-3.5 py-1.5 text-[#0f5aa6] ring-1 ring-sky-200">Menonton Film</li>
+                  <li class="rounded-full bg-sky-50 px-3.5 py-1.5 text-[#0f5aa6] ring-1 ring-sky-200">Musik &amp; Piano</li>
+                  <li class="rounded-full bg-sky-50 px-3.5 py-1.5 text-[#0f5aa6] ring-1 ring-sky-200">Eksplorasi Desain Web</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold uppercase tracking-wide text-[#0f5aa6]">Skills</h3>
+                <ul class="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+                  <li class="rounded-full bg-blue-50 px-3.5 py-1.5 text-[#2a59a8] ring-1 ring-blue-200">HTML5 &amp; Semantic Web</li>
+                  <li class="rounded-full bg-blue-50 px-3.5 py-1.5 text-[#2a59a8] ring-1 ring-blue-200">Tailwind CSS &amp; Responsive UI</li>
+                  <li class="rounded-full bg-blue-50 px-3.5 py-1.5 text-[#2a59a8] ring-1 ring-blue-200">JavaScript (DOM &amp; Fetch API)</li>
+                  <li class="rounded-full bg-blue-50 px-3.5 py-1.5 text-[#2a59a8] ring-1 ring-blue-200">Git &amp; GitHub</li>
+                  <li class="rounded-full bg-blue-50 px-3.5 py-1.5 text-[#2a59a8] ring-1 ring-blue-200">C++ &amp; Java OOP</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIAL / REFLECTION SECTION -->
+      <section aria-labelledby="reflection-heading" class="mt-10 rounded-2xl bg-white p-6 shadow-[0_4px_20px_rgba(0,0,0,0.06)] md:p-10">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0f5aa6] text-white font-bold">&ldquo;</span>
+          <div>
+            <h2 id="reflection-heading" class="text-xl font-bold text-[#0f5aa6] md:text-2xl">Testimonial &amp; Refleksi Kelas Web 1</h2>
+            <p class="text-xs text-slate-500">Pengalaman jujur selama mempelajari pengembangan web dari dasar hingga deployment</p>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-4 text-sm leading-relaxed text-slate-700 md:text-base">
+          <p>
+            Mengikuti mata kuliah <strong>Web Development 1</strong> benar-benar mengubah cara saya melihat sebuah halaman website. Sebelumnya, saya hanya melihat tampilan website sebagai sesuatu yang langsung jadi; namun lewat latihan bertahap di kelas ini, saya belajar bagaimana struktur HTML semantik, pengaturan jarak, warna, dan tipografi bekerja sama membangun pengalaman pengguna yang nyaman.
+          </p>
+          <p>
+            Bagian yang paling menantang sekaligus paling berkesan bagi saya adalah saat mempelajari <strong>Tailwind CSS dengan pendekatan mobile-first</strong> dan mencoba membuat ulang tampilan website perusahaan nyata seperti Bluebird Group. Awalnya cukup membingungkan mengatur agar grid, banner, dan navigasi tetap rapi tanpa terpotong di layar smartphone maupun desktop, tetapi dari proses <em>trial-and-error</em> itulah saya jadi paham logika <em>responsive breakpoints</em>.
+          </p>
+          <p>
+            Hal berharga lainnya adalah pengalaman menghubungkan project ke <strong>GitHub, Vercel, hingga custom domain sendiri</strong>, serta menambahkan interaktivitas dengan JavaScript seperti validasi form dan pengambilan data lewat Fetch API. Melihat kode yang ditulis dari nol akhirnya bisa diakses secara langsung lewat internet menjadi pencapaian yang sangat memuaskan dan memotivasi saya untuk terus mendalami dunia <em>web development</em>.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER (CONSISTENT ACROSS ALL 5 PAGES) -->
+  <footer class="bg-[#2a59a8] text-white">
+    <div class="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <div>
+        <img src="images/logo-bluebird-group.svg" alt="Logo Bluebird Group" class="h-10 w-auto">
+        <h2 class="mt-5 text-base font-bold">Bluebird Main Office</h2>
+        <p class="mt-2 text-sm text-sky-100">Jl. Mampang Prapatan Raya No. 60, Jakarta 12790</p>
+        <h3 class="mt-6 text-base font-bold">Hubungi Kami</h3>
+        <ul class="mt-2 flex flex-wrap gap-4 text-sm text-sky-100">
+          <li><a href="https://www.facebook.com/bluebirdgroup.official/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Facebook</a></li>
+          <li><a href="https://www.instagram.com/bluebirdgroup/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Instagram</a></li>
+          <li><a href="https://www.youtube.com/channel/UCTPkFzZriXVoZZgOalscUDQ" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/company/bluebirdgroup/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-base font-bold">Perusahaan</h2>
+        <ul class="mt-3 space-y-2 text-sm text-sky-100">
+          <li><a href="https://www.bluebirdgroup.com/career" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Karier</a></li>
+          <li><a href="index.html#news" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Berita</a></li>
+          <li><a href="https://www.bluebirdgroup.com/term-conditions" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Syarat &amp; Ketentuan</a></li>
+          <li><a href="https://www.bluebirdgroup.com/privacy" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-base font-bold">Produk</h2>
+        <ul class="mt-3 space-y-2 text-sm text-sky-100">
+          <li><a href="index.html#products" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Taxi Service</a></li>
+          <li><a href="index.html#products" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Car Rental</a></li>
+          <li><a href="index.html#products" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Charter Bus</a></li>
+          <li><a href="index.html#products" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Bluebird Kirim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-base font-bold">Tautan Akademik</h2>
+        <ul class="mt-3 space-y-2 text-sm text-sky-100">
+          <li><a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">FTI UNAI</a></li>
+          <li><a href="https://unai.edu/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">UNAI Website</a></li>
+          <li><a href="https://www.bluebirdgroup.com/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Bluebird Official Site</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="border-t border-white/20 py-4 text-center text-xs text-sky-100">&copy; 2026 Bluebird Group. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', open);
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      if (window.innerWidth < 1024) {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }));
+  </script>
+</body>
+</html>
