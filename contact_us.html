@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us - Student Registration | Bluebird Group Project</title>
+  <meta name="description" content="Halaman Contact Us dan formulir registrasi mahasiswa dengan validasi JavaScript.">
+  <link rel="icon" href="images/logo-bluebird-group.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-[family-name:Montserrat,sans-serif] text-[#333] antialiased">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus-visible:ring-2 focus-visible:ring-[#0f5aa6]">Lewati ke konten utama</a>
+
+  <!-- HEADER (CONSISTENT ACROSS ALL 5 PAGES) -->
+  <header class="sticky top-0 z-40 bg-[#2a59a8] shadow-md">
+    <div class="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 md:h-20 lg:px-8">
+      <a href="index.html" class="rounded focus-visible:ring-2 focus-visible:ring-white">
+        <img src="images/logo-bluebird-group.svg" alt="Logo Bluebird Group" class="h-9 w-auto md:h-11">
+      </a>
+
+      <button id="menu-btn" type="button" aria-controls="menu" aria-expanded="false"
+        class="rounded p-2 text-white transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white lg:hidden">
+        <span class="sr-only">Buka menu</span>
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <nav id="menu" aria-label="Navigasi utama"
+        class="absolute left-0 top-full hidden w-full border-t border-white/20 bg-[#2a59a8] px-4 py-3 shadow-md lg:static lg:block lg:w-auto lg:border-0 lg:p-0 lg:shadow-none">
+        <ul class="flex flex-col gap-1 text-base font-semibold text-white lg:flex-row lg:items-center lg:gap-2">
+          <li><a href="index.html" class="block rounded-full px-5 py-2.5 transition duration-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white">Home</a></li>
+          <li><a href="biodata.html" class="block rounded-full px-5 py-2.5 transition duration-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white">Biodata</a></li>
+          <li><a href="contact_us.html" aria-current="page" class="block rounded-full bg-[#0b6fc0] px-5 py-2.5 transition focus-visible:ring-2 focus-visible:ring-white">Contact Us</a></li>
+          <li><a href="posts.html" class="block rounded-full px-5 py-2.5 transition duration-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white">Posts</a></li>
+          <li><a href="freepage.html" class="block rounded-full px-5 py-2.5 transition duration-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white">Free Page</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="flex-1 py-10 md:py-16">
+    <div class="mx-auto max-w-[820px] px-4 lg:px-8">
+
+      <!-- PAGE HEADER -->
+      <div class="mb-8 text-center">
+        <span class="inline-block rounded-full bg-sky-100 px-4 py-1 text-xs font-bold uppercase tracking-wider text-[#0f5aa6]">Contact Us</span>
+        <h1 class="mt-2 text-3xl font-bold text-[#0f5aa6] md:text-4xl">Student Registration Form</h1>
+        <p class="mt-2 text-sm text-slate-600 md:text-base">Silakan lengkapi formulir demonstrasi di bawah ini. Semua kolom wajib diisi dengan format yang sesuai.</p>
+      </div>
+
+      <!-- FORM CARD -->
+      <div class="rounded-2xl bg-white p-6 shadow-[0_4px_20px_rgba(0,0,0,0.06)] md:p-10">
+
+        <!-- ALERT BOX (SUCCESS / ERROR SUMMARY) -->
+        <div id="form-feedback" role="alert" class="mb-6 hidden rounded-xl border p-4 text-sm font-medium"></div>
+
+        <form id="registration-form" novalidate class="space-y-5">
+
+          <!-- 1. Full Name -->
+          <div>
+            <label for="fullName" class="block text-sm font-semibold text-slate-700">Full Name <span class="text-red-500">*</span></label>
+            <input type="text" id="fullName" name="fullName" placeholder="Contoh: Budi Santoso"
+              class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm transition duration-200 focus:border-[#0f5aa6] focus:bg-sky-50/30 focus:outline-none focus:ring-4 focus:ring-sky-200">
+            <p id="err-fullName" class="mt-1 hidden text-xs font-medium text-red-600"></p>
+          </div>
+
+          <!-- 2. Student ID (NIM) & 3. Email Address -->
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="nim" class="block text-sm font-semibold text-slate-700">Student ID (NIM) <span class="text-red-500">*</span></label>
+              <input type="text" id="nim" name="nim" placeholder="Contoh: 2581099"
+                class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm transition duration-200 focus:border-[#0f5aa6] focus:bg-sky-50/30 focus:outline-none focus:ring-4 focus:ring-sky-200">
+              <p id="err-nim" class="mt-1 hidden text-xs font-medium text-red-600"></p>
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-semibold text-slate-700">Email Address <span class="text-red-500">*</span></label>
+              <input type="email" id="email" name="email" placeholder="contoh@student.unai.edu"
+                class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm transition duration-200 focus:border-[#0f5aa6] focus:bg-sky-50/30 focus:outline-none focus:ring-4 focus:ring-sky-200">
+              <p id="err-email" class="mt-1 hidden text-xs font-medium text-red-600"></p>
+            </div>
+          </div>
+
+          <!-- 4. Faculty/Major & 5. Date of Birth -->
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="faculty" class="block text-sm font-semibold text-slate-700">Faculty / Major <span class="text-red-500">*</span></label>
+              <select id="faculty" name="faculty"
+                class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm transition duration-200 focus:border-[#0f5aa6] focus:bg-sky-50/30 focus:outline-none focus:ring-4 focus:ring-sky-200">
+                <option value="">-- Pilih Fakultas / Jurusan --</option>
+                <option value="FTI - Teknik Informatika">FTI - Teknik Informatika</option>
+                <option value="FTI - Sistem Informasi">FTI - Sistem Informasi</option>
+                <option value="FE - Akuntansi">FE - Akuntansi</option>
+                <option value="FE - Manajemen">FE - Manajemen</option>
+                <option value="FIK - Ilmu Keperawatan">FIK - Ilmu Keperawatan</option>
+                <option value="FKIP - Pendidikan Bahasa Inggris">FKIP - Pendidikan Bahasa Inggris</option>
+                <option value="FMIPA - Biologi / Farmasi">FMIPA - Biologi / Farmasi</option>
+              </select>
+              <p id="err-faculty" class="mt-1 hidden text-xs font-medium text-red-600"></p>
+            </div>
+
+            <div>
+              <label for="dob" class="block text-sm font-semibold text-slate-700">Date of Birth <span class="text-red-500">*</span></label>
+              <input type="date" id="dob" name="dob"
+                class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm transition duration-200 focus:border-[#0f5aa6] focus:bg-sky-50/30 focus:outline-none focus:ring-4 focus:ring-sky-200">
+              <p id="err-dob" class="mt-1 hidden text-xs font-medium text-red-600"></p>
+            </div>
+          </div>
+
+          <!-- 6. Gender (Radio Buttons) & 8. Phone Number -->
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <span class="block text-sm font-semibold text-slate-700">Gender <span class="text-red-500">*</span></span>
+              <div class="mt-2.5 flex items-center gap-6">
+                <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+                  <input type="radio" name="gender" value="Male"
+                    class="h-4 w-4 border-slate-300 text-[#0f5aa6] focus:ring-2 focus:ring-sky-300">
+                  Male
+                </label>
+                <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+                  <input type="radio" name="gender" value="Female"
+                    class="h-4 w-4 border-slate-300 text-[#0f5aa6] focus:ring-2 focus:ring-sky-300">
+                  Female
+                </label>
+              </div>
+              <p id="err-gender" class="mt-1 hidden text-xs font-medium text-red-600"></p>
+            </div>
+
+            <div>
+              <label for="phone" class="block text-sm font-semibold text-slate-700">Phone Number <span class="text-red-500">*</span></label>
+              <input type="text" id="phone" name="phone" inputmode="numeric" placeholder="Contoh: 081234567890"
+                class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm transition duration-200 focus:border-[#0f5aa6] focus:bg-sky-50/30 focus:outline-none focus:ring-4 focus:ring-sky-200">
+              <p id="err-phone" class="mt-1 hidden text-xs font-medium text-red-600"></p>
+            </div>
+          </div>
+
+          <!-- 7. Address (Textarea) -->
+          <div>
+            <label for="address" class="block text-sm font-semibold text-slate-700">Address <span class="text-red-500">*</span></label>
+            <textarea id="address" name="address" rows="3" placeholder="Masukkan alamat lengkap tempat tinggal saat ini..."
+              class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm transition duration-200 focus:border-[#0f5aa6] focus:bg-sky-50/30 focus:outline-none focus:ring-4 focus:ring-sky-200"></textarea>
+            <p id="err-address" class="mt-1 hidden text-xs font-medium text-red-600"></p>
+          </div>
+
+          <!-- SUBMIT & RESET BUTTONS -->
+          <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-end">
+            <button type="reset" id="reset-btn"
+              class="rounded-full border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 transition duration-200 hover:bg-slate-100 focus:outline-none focus:ring-4 focus:ring-slate-200 active:scale-98">
+              Clear Form
+            </button>
+            <button type="submit"
+              class="rounded-full bg-[#0f5aa6] px-8 py-2.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-[#0b4a8a] focus:outline-none focus:ring-4 focus:ring-sky-300 active:scale-98">
+              Submit Registration
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER (CONSISTENT ACROSS ALL 5 PAGES) -->
+  <footer class="bg-[#2a59a8] text-white">
+    <div class="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <div>
+        <img src="images/logo-bluebird-group.svg" alt="Logo Bluebird Group" class="h-10 w-auto">
+        <h2 class="mt-5 text-base font-bold">Bluebird Main Office</h2>
+        <p class="mt-2 text-sm text-sky-100">Jl. Mampang Prapatan Raya No. 60, Jakarta 12790</p>
+        <h3 class="mt-6 text-base font-bold">Hubungi Kami</h3>
+        <ul class="mt-2 flex flex-wrap gap-4 text-sm text-sky-100">
+          <li><a href="https://www.facebook.com/bluebirdgroup.official/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Facebook</a></li>
+          <li><a href="https://www.instagram.com/bluebirdgroup/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Instagram</a></li>
+          <li><a href="https://www.youtube.com/channel/UCTPkFzZriXVoZZgOalscUDQ" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/company/bluebirdgroup/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-base font-bold">Perusahaan</h2>
+        <ul class="mt-3 space-y-2 text-sm text-sky-100">
+          <li><a href="https://www.bluebirdgroup.com/career" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Karier</a></li>
+          <li><a href="index.html#news" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Berita</a></li>
+          <li><a href="https://www.bluebirdgroup.com/term-conditions" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Syarat &amp; Ketentuan</a></li>
+          <li><a href="https://www.bluebirdgroup.com/privacy" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-base font-bold">Produk</h2>
+        <ul class="mt-3 space-y-2 text-sm text-sky-100">
+          <li><a href="index.html#products" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Taxi Service</a></li>
+          <li><a href="index.html#products" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Car Rental</a></li>
+          <li><a href="index.html#products" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Charter Bus</a></li>
+          <li><a href="index.html#products" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Bluebird Kirim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-base font-bold">Tautan Akademik</h2>
+        <ul class="mt-3 space-y-2 text-sm text-sky-100">
+          <li><a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">FTI UNAI</a></li>
+          <li><a href="https://unai.edu/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">UNAI Website</a></li>
+          <li><a href="https://www.bluebirdgroup.com/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Bluebird Official Site</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="border-t border-white/20 py-4 text-center text-xs text-sky-100">&copy; 2026 Bluebird Group. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', open);
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      if (window.innerWidth < 1024) {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }));
+
+    // Student Registration Form Validation
+    const form = document.getElementById('registration-form');
+    const feedbackBox = document.getElementById('form-feedback');
+
+    function setFieldError(fieldId, message) {
+      const errEl = document.getElementById('err-' + fieldId);
+      const inputEl = document.getElementById(fieldId);
+      if (message) {
+        errEl.textContent = message;
+        errEl.classList.remove('hidden');
+        if (inputEl) {
+          inputEl.classList.add('border-red-500');
+          inputEl.classList.remove('border-slate-300');
+        }
+      } else {
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+        if (inputEl) {
+          inputEl.classList.remove('border-red-500');
+          inputEl.classList.add('border-slate-300');
+        }
+      }
+    }
+
+    function clearAllErrors() {
+      ['fullName', 'nim', 'email', 'faculty', 'dob', 'gender', 'phone', 'address'].forEach(id => setFieldError(id, ''));
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearAllErrors();
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const nim = document.getElementById('nim').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const faculty = document.getElementById('faculty').value;
+      const dob = document.getElementById('dob').value;
+      const gender = document.querySelector('input[name="gender"]:checked');
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+
+      let isValid = true;
+
+      if (!fullName) {
+        setFieldError('fullName', 'Full Name wajib diisi.');
+        isValid = false;
+      }
+
+      if (!nim) {
+        setFieldError('nim', 'Student ID (NIM) wajib diisi.');
+        isValid = false;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email) {
+        setFieldError('email', 'Email Address wajib diisi.');
+        isValid = false;
+      } else if (!emailRegex.test(email)) {
+        setFieldError('email', 'Format email tidak valid (contoh: nama@domain.com).');
+        isValid = false;
+      }
+
+      if (!faculty) {
+        setFieldError('faculty', 'Silakan pilih Faculty / Major.');
+        isValid = false;
+      }
+
+      if (!dob) {
+        setFieldError('dob', 'Date of Birth wajib diisi.');
+        isValid = false;
+      }
+
+      if (!gender) {
+        setFieldError('gender', 'Silakan pilih Gender (Male atau Female).');
+        isValid = false;
+      }
+
+      if (!phone) {
+        setFieldError('phone', 'Phone Number wajib diisi.');
+        isValid = false;
+      } else if (!/^\d+$/.test(phone)) {
+        setFieldError('phone', 'Phone Number hanya boleh berisi angka (0-9).');
+        isValid = false;
+      } else if (phone.length < 10) {
+        setFieldError('phone', 'Phone Number minimal harus 10 digit angka.');
+        isValid = false;
+      }
+
+      if (!address) {
+        setFieldError('address', 'Address wajib diisi.');
+        isValid = false;
+      }
+
+      if (!isValid) {
+        feedbackBox.textContent = 'Terdapat data yang belum lengkap atau tidak valid. Silakan periksa pesan merah di bawah kolom terkait.';
+        feedbackBox.className = 'mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700';
+        feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
+      // All validations passed
+      feedbackBox.textContent = 'Validation successful—this is a demonstration form. All fields have been cleared.';
+      feedbackBox.className = 'mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-700';
+      feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      form.reset();
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      clearAllErrors();
+      feedbackBox.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
