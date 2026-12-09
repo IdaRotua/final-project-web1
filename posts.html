@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posts (Fetch API) - NIM 2581012 | Bluebird Group Project</title>
+  <meta name="description" content="Halaman Posts yang mengambil data JSONPlaceholder menggunakan JavaScript Fetch API berdasarkan NIM 2581012.">
+  <link rel="icon" href="images/logo-bluebird-group.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-[family-name:Montserrat,sans-serif] text-[#333] antialiased">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus-visible:ring-2 focus-visible:ring-[#0f5aa6]">Lewati ke konten utama</a>
+
+  <!-- HEADER (CONSISTENT ACROSS ALL 5 PAGES) -->
+  <header class="sticky top-0 z-40 bg-[#2a59a8] shadow-md">
+    <div class="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 md:h-20 lg:px-8">
+      <a href="index.html" class="rounded focus-visible:ring-2 focus-visible:ring-white">
+        <img src="images/logo-bluebird-group.svg" alt="Logo Bluebird Group" class="h-9 w-auto md:h-11">
+      </a>
+
+      <button id="menu-btn" type="button" aria-controls="menu" aria-expanded="false"
+        class="rounded p-2 text-white transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white lg:hidden">
+        <span class="sr-only">Buka menu</span>
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <nav id="menu" aria-label="Navigasi utama"
+        class="absolute left-0 top-full hidden w-full border-t border-white/20 bg-[#2a59a8] px-4 py-3 shadow-md lg:static lg:block lg:w-auto lg:border-0 lg:p-0 lg:shadow-none">
+        <ul class="flex flex-col gap-1 text-base font-semibold text-white lg:flex-row lg:items-center lg:gap-2">
+          <li><a href="index.html" class="block rounded-full px-5 py-2.5 transition duration-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white">Home</a></li>
+          <li><a href="biodata.html" class="block rounded-full px-5 py-2.5 transition duration-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white">Biodata</a></li>
+          <li><a href="contact_us.html" class="block rounded-full px-5 py-2.5 transition duration-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white">Contact Us</a></li>
+          <li><a href="posts.html" aria-current="page" class="block rounded-full bg-[#0b6fc0] px-5 py-2.5 transition focus-visible:ring-2 focus-visible:ring-white">Posts</a></li>
+          <li><a href="freepage.html" class="block rounded-full px-5 py-2.5 transition duration-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white">Free Page</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="flex-1 py-10 md:py-16">
+    <div class="mx-auto max-w-[900px] px-4 lg:px-8">
+
+      <!-- PAGE HEADER -->
+      <div class="mb-8 text-center">
+        <span class="inline-block rounded-full bg-sky-100 px-4 py-1 text-xs font-bold uppercase tracking-wider text-[#0f5aa6]">JavaScript Fetch API</span>
+        <h1 class="mt-2 text-3xl font-bold text-[#0f5aa6] md:text-4xl">External Post Data</h1>
+        <p class="mt-2 text-sm text-slate-600 md:text-base">
+          Mengambil data secara dinamis dari JSONPlaceholder API berdasarkan 2 digit terakhir NIM <strong>2581012</strong> (Post ID #12).
+        </p>
+      </div>
+
+      <!-- API ENDPOINT INFO BAR -->
+      <div class="mb-6 flex flex-col items-center justify-between gap-3 rounded-2xl border border-sky-200 bg-sky-50/70 px-5 py-4 text-xs sm:flex-row sm:text-sm">
+        <div class="break-all text-slate-700">
+          <span class="font-bold text-[#0f5aa6]">Endpoint:</span>
+          <code class="ml-1 rounded bg-white px-2 py-0.5 font-mono text-xs text-slate-800 ring-1 ring-slate-200">https://jsonplaceholder.typicode.com/posts/12</code>
+        </div>
+        <button id="reload-btn" type="button"
+          class="shrink-0 rounded-full bg-[#0f5aa6] px-4 py-1.5 text-xs font-semibold text-white transition duration-200 hover:bg-[#0b4a8a] focus:outline-none focus:ring-4 focus:ring-sky-300 active:scale-95">
+          Refresh Data
+        </button>
+      </div>
+
+      <!-- LOADING STATE -->
+      <div id="loading-state" role="status" class="rounded-2xl bg-white p-10 text-center shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
+        <div class="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-sky-200 border-t-[#0f5aa6]"></div>
+        <p class="mt-4 text-sm font-semibold text-[#0f5aa6]">Sedang memuat data post #12 dari server...</p>
+        <p class="mt-1 text-xs text-slate-500">Mohon tunggu sebentar.</p>
+      </div>
+
+      <!-- ERROR STATE -->
+      <div id="error-state" role="alert" class="hidden rounded-2xl border border-red-200 bg-red-50 p-8 text-center shadow-sm">
+        <h2 class="text-lg font-bold text-red-700">Gagal Memuat Data Post</h2>
+        <p id="error-message" class="mt-2 text-sm text-red-600">Terjadi kesalahan saat menghubungi JSONPlaceholder API. Periksa koneksi internet Anda lalu coba lagi.</p>
+        <button id="retry-btn" type="button"
+          class="mt-5 rounded-full bg-red-600 px-6 py-2 text-xs font-semibold text-white transition hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-200">
+          Coba Lagi
+        </button>
+      </div>
+
+      <!-- POST CARD DISPLAY -->
+      <article id="post-card" class="hidden overflow-hidden rounded-2xl bg-white shadow-[0_4px_20px_rgba(0,0,0,0.06)] transition duration-200 hover:shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-[#2a59a8] px-6 py-4 text-white md:px-8">
+          <span id="post-id-badge" class="rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold tracking-wide">Post ID: #12</span>
+          <span id="post-user-badge" class="text-xs text-sky-100">User ID: 2 &bull; NIM 2581012</span>
+        </div>
+
+        <div class="p-6 md:p-8">
+          <div class="mb-6 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-xl bg-slate-50 p-4">
+              <span class="block text-xs font-semibold uppercase tracking-wide text-slate-500">Post ID</span>
+              <span id="post-id-value" class="mt-1 block text-xl font-bold text-[#0f5aa6]">12</span>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-4">
+              <span class="block text-xs font-semibold uppercase tracking-wide text-slate-500">Student Reference</span>
+              <span class="mt-1 block text-base font-bold text-slate-800">Ida Rotua Manullang (2581012)</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0f5aa6]">Title</span>
+            <h2 id="post-title" class="mt-1 text-xl font-bold capitalize leading-snug text-slate-900 md:text-2xl"></h2>
+          </div>
+
+          <div class="mt-6 border-t border-slate-100 pt-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0f5aa6]">Body</span>
+            <p id="post-body" class="mt-2 text-sm leading-relaxed text-slate-700 md:text-base"></p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- FOOTER (CONSISTENT ACROSS ALL 5 PAGES) -->
+  <footer class="bg-[#2a59a8] text-white">
+    <div class="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <div>
+        <img src="images/logo-bluebird-group.svg" alt="Logo Bluebird Group" class="h-10 w-auto">
+        <h2 class="mt-5 text-base font-bold">Bluebird Main Office</h2>
+        <p class="mt-2 text-sm text-sky-100">Jl. Mampang Prapatan Raya No. 60, Jakarta 12790</p>
+        <h3 class="mt-6 text-base font-bold">Hubungi Kami</h3>
+        <ul class="mt-2 flex flex-wrap gap-4 text-sm text-sky-100">
+          <li><a href="https://www.facebook.com/bluebirdgroup.official/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Facebook</a></li>
+          <li><a href="https://www.instagram.com/bluebirdgroup/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Instagram</a></li>
+          <li><a href="https://www.youtube.com/channel/UCTPkFzZriXVoZZgOalscUDQ" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/company/bluebirdgroup/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-base font-bold">Perusahaan</h2>
+        <ul class="mt-3 space-y-2 text-sm text-sky-100">
+          <li><a href="https://www.bluebirdgroup.com/career" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Karier</a></li>
+          <li><a href="index.html#news" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Berita</a></li>
+          <li><a href="https://www.bluebirdgroup.com/term-conditions" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Syarat &amp; Ketentuan</a></li>
+          <li><a href="https://www.bluebirdgroup.com/privacy" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-base font-bold">Produk</h2>
+        <ul class="mt-3 space-y-2 text-sm text-sky-100">
+          <li><a href="index.html#products" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Taxi Service</a></li>
+          <li><a href="index.html#products" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Car Rental</a></li>
+          <li><a href="index.html#products" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Charter Bus</a></li>
+          <li><a href="index.html#products" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Bluebird Kirim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-base font-bold">Tautan Akademik</h2>
+        <ul class="mt-3 space-y-2 text-sm text-sky-100">
+          <li><a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">FTI UNAI</a></li>
+          <li><a href="https://unai.edu/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">UNAI Website</a></li>
+          <li><a href="https://www.bluebirdgroup.com/" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white">Bluebird Official Site</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="border-t border-white/20 py-4 text-center text-xs text-sky-100">&copy; 2026 Bluebird Group. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', open);
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      if (window.innerWidth < 1024) {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }));
+
+    // Fetch API for Post ID 12 (Last 2 digits of NIM 2581012)
+    const POST_ID = 12;
+    const API_URL = `https://jsonplaceholder.typicode.com/posts/${POST_ID}`;
+
+    const loadingState = document.getElementById('loading-state');
+    const errorState = document.getElementById('error-state');
+    const errorMessage = document.getElementById('error-message');
+    const postCard = document.getElementById('post-card');
+
+    async function fetchPostData() {
+      loadingState.classList.remove('hidden');
+      errorState.classList.add('hidden');
+      postCard.classList.add('hidden');
+
+      try {
+        const response = await fetch(API_URL);
+        if (!response.ok) {
+          throw new Error(`HTTP Error: ${response.status} (${response.statusText || 'Gagal mengambil data'})`);
+        }
+
+        const data = await response.json();
+        if (!data || !data.id) {
+          throw new Error('Data post tidak ditemukan dari server.');
+        }
+
+        document.getElementById('post-id-badge').textContent = `Post ID: #${data.id}`;
+        document.getElementById('post-user-badge').textContent = `User ID: ${data.userId} • NIM 2581012`;
+        document.getElementById('post-id-value').textContent = data.id;
+        document.getElementById('post-title').textContent = data.title;
+        document.getElementById('post-body').textContent = data.body;
+
+        loadingState.classList.add('hidden');
+        postCard.classList.remove('hidden');
+      } catch (err) {
+        loadingState.classList.add('hidden');
+        errorMessage.textContent = `Gagal memuat post #${POST_ID}: ${err.message}. Pastikan perangkat terhubung ke internet.`;
+        errorState.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('reload-btn').addEventListener('click', fetchPostData);
+    document.getElementById('retry-btn').addEventListener('click', fetchPostData);
+
+    // Load post on page open
+    fetchPostData();
+  </script>
+</body>
+</html>
