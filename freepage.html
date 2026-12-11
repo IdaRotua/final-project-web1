@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fleet & Destination Gallery - Free Page | Bluebird Group Project</title>
-  <meta name="description" content="Galeri armada layanan dan panduan destinasi perjalanan bersama Bluebird Group.">
+  <title>Bluebird Experience &amp; Trip Planner - Free Page | Bluebird Group Project</title>
+  <meta name="description" content="Eksplorasi armada interaktif, kalkulator tarif patungan, dan simulasi promo perjalanan Bluebird Group.">
   <link rel="icon" href="images/logo-bluebird-group.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body class="flex min-h-screen flex-col bg-slate-50 font-[family-name:Montserrat,sans-serif] text-[#333] antialiased">
@@ -41,135 +41,288 @@
     </div>
   </header>
 
-  <main id="main" class="flex-1 py-10 md:py-16">
-    <div class="mx-auto max-w-[1200px] px-4 lg:px-8">
+  <main id="main" class="flex-1">
 
-      <!-- HERO INTRO -->
-      <div class="mb-10 text-center">
-        <span class="inline-block rounded-full bg-sky-100 px-4 py-1 text-xs font-bold uppercase tracking-wider text-[#0f5aa6]">Creative Showcase</span>
-        <h1 class="mt-2 text-3xl font-bold text-[#0f5aa6] md:text-4xl">Galeri Armada &amp; Rute Perjalanan</h1>
-        <p class="mx-auto mt-2 max-w-2xl text-sm text-slate-600 md:text-base">
-          Kenali lebih dekat pilihan armada Bluebird Group untuk berbagai kebutuhan mobilitas harian, perjalanan bisnis, hingga wisata rombongan.
-        </p>
+    <!-- CREATIVE GRADIENT HERO BANNER -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-[#0f5aa6] via-[#2a59a8] to-[#1a3b75] py-12 text-white md:py-16">
+      <div class="mx-auto max-w-[1200px] px-4 lg:px-8">
+        <div class="grid items-center gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-sky-100 backdrop-blur-sm">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              Interactive Mobility Hub &bull; Free Page
+            </span>
+            <h1 class="mt-4 text-3xl font-extrabold leading-tight md:text-5xl">
+              Rencanakan Perjalanan Nyaman Bersama <span class="text-sky-300">Bluebird</span>
+            </h1>
+            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-sky-100 md:text-base">
+              Bandingkan spesifikasi armada secara interaktif, hitung estimasi tarif lengkap dengan fitur patungan penumpang, dan uji kode voucher promo perjalananmu di satu halaman.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#fleet-explorer" class="rounded-full bg-white px-6 py-3 text-xs font-bold text-[#0f5aa6] shadow-md transition hover:bg-sky-50">
+                Eksplorasi Armada
+              </a>
+              <a href="#smart-calculator" class="rounded-full border border-white/40 bg-white/10 px-6 py-3 text-xs font-bold text-white transition hover:bg-white/20">
+                Simulasi Tarif &amp; Promo
+              </a>
+            </div>
+          </div>
+
+          <!-- QUICK STATS CARDS -->
+          <div class="grid grid-cols-2 gap-4 lg:col-span-5">
+            <div class="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
+              <p class="text-2xl font-extrabold text-sky-300 md:text-3xl">18+</p>
+              <p class="mt-1 text-xs font-medium text-sky-100">Kota &amp; Bandara Utama di Indonesia</p>
+            </div>
+            <div class="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
+              <p class="text-2xl font-extrabold text-sky-300 md:text-3xl">24/7</p>
+              <p class="mt-1 text-xs font-medium text-sky-100">Layanan Siaga &amp; Call Center</p>
+            </div>
+            <div class="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
+              <p class="text-2xl font-extrabold text-sky-300 md:text-3xl">4 Jenis</p>
+              <p class="mt-1 text-xs font-medium text-sky-100">Solusi Mobilitas &amp; Logistik</p>
+            </div>
+            <div class="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
+              <p class="text-2xl font-extrabold text-sky-300 md:text-3xl">100%</p>
+              <p class="mt-1 text-xs font-medium text-sky-100">Transparansi Argometer &amp; QRIS</p>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <!-- FLEET GALLERY GRID -->
-      <section aria-labelledby="fleet-heading">
-        <h2 id="fleet-heading" class="text-xl font-bold text-[#0f5aa6] md:text-2xl">Pilihan Armada Utama</h2>
-        <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mx-auto max-w-[1200px] space-y-14 px-4 py-12 lg:px-8">
 
-          <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_16px_rgba(0,0,0,0.06)] transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-            <div class="flex h-40 items-center justify-center bg-sky-50 p-6">
+      <!-- 1. INTERACTIVE FLEET EXPLORER WITH CATEGORY FILTER -->
+      <section id="fleet-explorer" aria-labelledby="fleet-heading">
+        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0f5aa6]">Interactive Catalog</span>
+            <h2 id="fleet-heading" class="mt-1 text-2xl font-bold text-[#0f5aa6] md:text-3xl">Eksplorasi Armada &amp; Layanan</h2>
+            <p class="mt-1 text-sm text-slate-600">Pilih kategori kebutuhanmu untuk menyaring armada yang paling pas.</p>
+          </div>
+
+          <!-- FILTER BUTTONS -->
+          <div id="fleet-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter kategori armada">
+            <button type="button" data-filter="all"
+              class="filter-btn rounded-full bg-[#0f5aa6] px-4 py-2 text-xs font-bold text-white shadow-sm transition">
+              Semua (4)
+            </button>
+            <button type="button" data-filter="harian"
+              class="filter-btn rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-sky-50">
+              Harian &amp; Kota
+            </button>
+            <button type="button" data-filter="eksekutif"
+              class="filter-btn rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-sky-50">
+              Eksekutif
+            </button>
+            <button type="button" data-filter="rombongan"
+              class="filter-btn rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-sky-50">
+              Rombongan &amp; Logistik
+            </button>
+          </div>
+        </div>
+
+        <!-- FLEET CARDS -->
+        <div id="fleet-grid" class="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+          <article data-category="harian" class="fleet-card flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_16px_rgba(0,0,0,0.06)] ring-1 ring-slate-100 transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+            <div class="relative flex h-40 items-center justify-center bg-gradient-to-b from-sky-50 to-white p-6">
+              <span class="absolute right-3 top-3 rounded-full bg-sky-100 px-2.5 py-0.5 text-[10px] font-bold text-[#0f5aa6]">Populer</span>
               <img src="images/produk-taxi.svg" alt="Ikon layanan Bluebird Reguler Taxi" class="h-24 w-24 object-contain">
             </div>
             <div class="flex flex-1 flex-col p-5">
               <span class="text-xs font-bold uppercase tracking-wide text-[#0f5aa6]">Harian &amp; Kota</span>
               <h3 class="mt-1 text-lg font-bold text-slate-800">Bluebird Taxi</h3>
-              <p class="mt-2 flex-1 text-xs leading-relaxed text-slate-600">Layanan taksi reguler andalan dengan pengemudi profesional, argometer transparan, dan pemesanan mudah lewat MyBluebird.</p>
-              <span class="mt-4 inline-block rounded-lg bg-slate-100 px-3 py-1.5 text-center text-xs font-semibold text-slate-700">Kapasitas: 4 Penumpang</span>
+              <p class="mt-2 flex-1 text-xs leading-relaxed text-slate-600">Taksi reguler andalan dengan pengemudi bersertifikat, argometer transparan, dan fitur Fixed Price di aplikasi MyBluebird.</p>
+              <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-slate-700">
+                <span>Maks. 4 Orang</span>
+                <button type="button" data-fleet-index="0" class="select-fleet-btn text-[#0f5aa6] underline hover:text-[#0b4a8a]">Hitung Tarif &rarr;</button>
+              </div>
             </div>
           </article>
 
-          <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_16px_rgba(0,0,0,0.06)] transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-            <div class="flex h-40 items-center justify-center bg-sky-50 p-6">
+          <article data-category="eksekutif" class="fleet-card flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_16px_rgba(0,0,0,0.06)] ring-1 ring-slate-100 transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+            <div class="relative flex h-40 items-center justify-center bg-gradient-to-b from-indigo-50 to-white p-6">
+              <span class="absolute right-3 top-3 rounded-full bg-indigo-100 px-2.5 py-0.5 text-[10px] font-bold text-indigo-800">Premium</span>
               <img src="images/produk-carrental.svg" alt="Ikon layanan Goldenbird Car Rental" class="h-24 w-24 object-contain">
             </div>
             <div class="flex flex-1 flex-col p-5">
               <span class="text-xs font-bold uppercase tracking-wide text-[#0f5aa6]">Eksekutif &amp; Sewa</span>
               <h3 class="mt-1 text-lg font-bold text-slate-800">Goldenbird</h3>
-              <p class="mt-2 flex-1 text-xs leading-relaxed text-slate-600">Sewa kendaraan premium per jam atau harian lengkap dengan pengemudi berpengalaman untuk agenda bisnis maupun keluarga.</p>
-              <span class="mt-4 inline-block rounded-lg bg-slate-100 px-3 py-1.5 text-center text-xs font-semibold text-slate-700">Kapasitas: 4&ndash;6 Penumpang</span>
+              <p class="mt-2 flex-1 text-xs leading-relaxed text-slate-600">Sewa mobil eksklusif per jam atau harian tanpa stiker taksi, cocok untuk tamu VIP, rapat bisnis, maupun perjalanan keluarga.</p>
+              <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-slate-700">
+                <span>4&ndash;6 Orang</span>
+                <button type="button" data-fleet-index="2" class="select-fleet-btn text-[#0f5aa6] underline hover:text-[#0b4a8a]">Hitung Tarif &rarr;</button>
+              </div>
             </div>
           </article>
 
-          <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_16px_rgba(0,0,0,0.06)] transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-            <div class="flex h-40 items-center justify-center bg-sky-50 p-6">
+          <article data-category="rombongan" class="fleet-card flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_16px_rgba(0,0,0,0.06)] ring-1 ring-slate-100 transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+            <div class="relative flex h-40 items-center justify-center bg-gradient-to-b from-sky-50 to-white p-6">
+              <span class="absolute right-3 top-3 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">Grup Besar</span>
               <img src="images/produk-bus.svg" alt="Ikon layanan Bigbird Charter Bus" class="h-24 w-24 object-contain">
             </div>
             <div class="flex flex-1 flex-col p-5">
               <span class="text-xs font-bold uppercase tracking-wide text-[#0f5aa6]">Rombongan &amp; Wisata</span>
               <h3 class="mt-1 text-lg font-bold text-slate-800">Bigbird Bus</h3>
-              <p class="mt-2 flex-1 text-xs leading-relaxed text-slate-600">Armada bus pariwisata modern dengan fasilitas lengkap untuk perjalanan wisata kampus, outing kantor, dan antarkota.</p>
-              <span class="mt-4 inline-block rounded-lg bg-slate-100 px-3 py-1.5 text-center text-xs font-semibold text-slate-700">Kapasitas: 14&ndash;54 Penumpang</span>
+              <p class="mt-2 flex-1 text-xs leading-relaxed text-slate-600">Armada bus pariwisata modern ber-AC dengan bagasi luas untuk perjalanan kampus, outing kantor, dan antar-jemput rombongan.</p>
+              <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-slate-700">
+                <span>14&ndash;54 Orang</span>
+                <button type="button" data-fleet-index="3" class="select-fleet-btn text-[#0f5aa6] underline hover:text-[#0b4a8a]">Hitung Tarif &rarr;</button>
+              </div>
             </div>
           </article>
 
-          <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_16px_rgba(0,0,0,0.06)] transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-            <div class="flex h-40 items-center justify-center bg-sky-50 p-6">
+          <article data-category="rombongan" class="fleet-card flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_16px_rgba(0,0,0,0.06)] ring-1 ring-slate-100 transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+            <div class="relative flex h-40 items-center justify-center bg-gradient-to-b from-sky-50 to-white p-6">
+              <span class="absolute right-3 top-3 rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">Same-Day</span>
               <img src="images/produk-kirim.svg" alt="Ikon layanan Bluebird Kirim" class="h-24 w-24 object-contain">
             </div>
             <div class="flex flex-1 flex-col p-5">
-              <span class="text-xs font-bold uppercase tracking-wide text-[#0f5aa6]">Pengiriman Aman</span>
+              <span class="text-xs font-bold uppercase tracking-wide text-[#0f5aa6]">Logistik &amp; Paket</span>
               <h3 class="mt-1 text-lg font-bold text-slate-800">Bluebird Kirim</h3>
-              <p class="mt-2 flex-1 text-xs leading-relaxed text-slate-600">Solusi pengiriman paket dan dokumen penting dalam kota menggunakan armada mobil yang aman dari hujan maupun panas.</p>
-              <span class="mt-4 inline-block rounded-lg bg-slate-100 px-3 py-1.5 text-center text-xs font-semibold text-slate-700">Bagasi Luas &amp; Aman</span>
+              <p class="mt-2 flex-1 text-xs leading-relaxed text-slate-600">Pengiriman dokumen penting, kue, atau barang pecah belah dalam kota memakai bagasi mobil tertutup yang aman dari cuaca.</p>
+              <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-slate-700">
+                <span>Bagasi Luas</span>
+                <button type="button" data-fleet-index="0" class="select-fleet-btn text-[#0f5aa6] underline hover:text-[#0b4a8a]">Hitung Tarif &rarr;</button>
+              </div>
             </div>
           </article>
 
         </div>
       </section>
 
-      <!-- INTERACTIVE TRIP FARE ESTIMATOR & HIGHLIGHTS -->
-      <section aria-labelledby="estimator-heading" class="mt-12 grid gap-8 lg:grid-cols-5">
-        
-        <!-- KALKULATOR ESTIMASI TARIF SEDERHANA -->
-        <div class="rounded-2xl bg-white p-6 shadow-[0_4px_20px_rgba(0,0,0,0.06)] md:p-8 lg:col-span-3">
-          <h2 id="estimator-heading" class="text-xl font-bold text-[#0f5aa6]">Simulasi Estimasi Perjalanan</h2>
-          <p class="mt-1 text-xs text-slate-500">Hitung perkiraan biaya perjalanan berdasarkan jenis armada dan jarak tempuh (simulasi).</p>
+      <!-- 2. SMART TRIP CALCULATOR + SPLIT BILL + VOUCHER PROMO -->
+      <section id="smart-calculator" aria-labelledby="estimator-heading" class="grid gap-8 lg:grid-cols-12">
 
-          <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl bg-white p-6 shadow-[0_4px_20px_rgba(0,0,0,0.06)] ring-1 ring-slate-100 md:p-8 lg:col-span-7">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#0f5aa6]">Smart Estimator</span>
+              <h2 id="estimator-heading" class="mt-0.5 text-xl font-bold text-[#0f5aa6] md:text-2xl">Simulasi Tarif, Patungan &amp; Promo</h2>
+            </div>
+            <span class="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-[#0f5aa6]">Real-time JS</span>
+          </div>
+
+          <!-- QUICK ROUTE PRESETS -->
+          <div class="mt-5">
+            <span class="block text-xs font-bold uppercase tracking-wide text-slate-500">Pilih Rute Populer Sekali Klik:</span>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button type="button" data-km="8" class="preset-route rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-[#0f5aa6] hover:bg-sky-50 hover:text-[#0f5aa6]">
+                UNAI &rarr; Stasiun Bandung (8 km)
+              </button>
+              <button type="button" data-km="28" class="preset-route rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-[#0f5aa6] hover:bg-sky-50 hover:text-[#0f5aa6]">
+                Bandara Soetta &rarr; Sudirman (28 km)
+              </button>
+              <button type="button" data-km="45" class="preset-route rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-[#0f5aa6] hover:bg-sky-50 hover:text-[#0f5aa6]">
+                Jakarta &rarr; Bogor Kota (45 km)
+              </button>
+            </div>
+          </div>
+
+          <!-- INPUTS -->
+          <div class="mt-5 grid gap-4 sm:grid-cols-3">
+            <div class="sm:col-span-3 md:col-span-1">
               <label for="fleet-type" class="block text-xs font-bold uppercase tracking-wide text-slate-600">Pilih Armada</label>
               <select id="fleet-type"
-                class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm transition focus:border-[#0f5aa6] focus:outline-none focus:ring-4 focus:ring-sky-200">
+                class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm transition focus:border-[#0f5aa6] focus:outline-none focus:ring-4 focus:ring-sky-200">
                 <option value="5500" data-base="9000">Bluebird Taxi (Rp 5.500/km)</option>
-                <option value="8500" data-base="15000">Silverbird Executive (Rp 8.500/km)</option>
+                <option value="8500" data-base="15000">Silverbird Exec (Rp 8.500/km)</option>
                 <option value="12000" data-base="25000">Goldenbird MPV (Rp 12.000/km)</option>
+                <option value="18000" data-base="150000">Bigbird Minibus (Rp 18.000/km)</option>
               </select>
             </div>
+
             <div>
-              <label for="distance-km" class="block text-xs font-bold uppercase tracking-wide text-slate-600">Perkiraan Jarak (km)</label>
+              <label for="distance-km" class="block text-xs font-bold uppercase tracking-wide text-slate-600">Jarak Tempuh (km)</label>
               <input type="number" id="distance-km" min="1" max="500" value="15"
-                class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm transition focus:border-[#0f5aa6] focus:outline-none focus:ring-4 focus:ring-sky-200">
+                class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm transition focus:border-[#0f5aa6] focus:outline-none focus:ring-4 focus:ring-sky-200">
+            </div>
+
+            <div>
+              <label for="passenger-count" class="block text-xs font-bold uppercase tracking-wide text-slate-600">Patungan (Orang)</label>
+              <input type="number" id="passenger-count" min="1" max="30" value="2"
+                class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm transition focus:border-[#0f5aa6] focus:outline-none focus:ring-4 focus:ring-sky-200">
             </div>
           </div>
 
-          <div class="mt-6 flex flex-col items-start justify-between gap-4 rounded-xl bg-sky-50 p-5 sm:flex-row sm:items-center">
-            <div>
-              <span class="block text-xs font-semibold uppercase tracking-wide text-slate-500">Perkiraan Tarif</span>
-              <span id="fare-output" class="mt-0.5 block text-2xl font-bold text-[#0f5aa6]">Rp 91.500</span>
+          <!-- VOUCHER CODE INPUT -->
+          <div class="mt-4 rounded-xl border border-dashed border-sky-300 bg-sky-50/60 p-4">
+            <label for="promo-code" class="block text-xs font-bold uppercase tracking-wide text-[#0f5aa6]">Punya Kode Voucher? (Coba: UNAI2026 atau BLUEBIRD10)</label>
+            <div class="mt-2 flex flex-col gap-2 sm:flex-row">
+              <input type="text" id="promo-code" placeholder="Masukkan kode promo..."
+                class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm uppercase transition focus:border-[#0f5aa6] focus:outline-none focus:ring-4 focus:ring-sky-200">
+              <button type="button" id="apply-promo-btn"
+                class="rounded-xl bg-[#2a59a8] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#0f5aa6]">
+                Pakai Kode
+              </button>
             </div>
-            <button id="calc-fare-btn" type="button"
-              class="rounded-full bg-[#0f5aa6] px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0b4a8a] focus:outline-none focus:ring-4 focus:ring-sky-300 active:scale-95">
-              Hitung Ulang
+            <p id="promo-feedback" class="mt-1.5 text-xs font-medium text-slate-600">Belum ada voucher diterapkan.</p>
+          </div>
+
+          <!-- RESULT BOX -->
+          <div class="mt-5 flex flex-col justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0f5aa6] to-[#2a59a8] p-5 text-white sm:flex-row sm:items-center">
+            <div>
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-sky-200">Total Estimasi Perjalanan</span>
+              <span id="fare-output" class="mt-0.5 block text-2xl font-extrabold md:text-3xl">Rp 91.500</span>
+              <span id="split-output" class="mt-1 block text-xs text-sky-100">Patungan 2 orang: Rp 45.750 / orang</span>
+            </div>
+            <button id="copy-fare-btn" type="button"
+              class="rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#0f5aa6] shadow transition hover:bg-sky-50 active:scale-95">
+              Salin Ringkasan
             </button>
           </div>
+          <p id="copy-status" class="mt-2 text-right text-xs font-semibold text-emerald-700" aria-live="polite"></p>
         </div>
 
-        <!-- KEUNGGULAN LAYANAN -->
-        <div class="flex flex-col justify-between rounded-2xl bg-[#2a59a8] p-6 text-white shadow-md md:p-8 lg:col-span-2">
+        <!-- 3. INTERACTIVE FAQ ACCORDION -->
+        <div class="flex flex-col justify-between rounded-2xl bg-white p-6 shadow-[0_4px_20px_rgba(0,0,0,0.06)] ring-1 ring-slate-100 md:p-8 lg:col-span-5">
           <div>
-            <span class="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">ANDAL &amp; AMAN</span>
-            <h2 class="mt-3 text-xl font-bold leading-snug">Standar Kenyamanan Setiap Perjalanan</h2>
-            <ul class="mt-4 space-y-3 text-sm text-sky-100">
-              <li class="flex items-start gap-2.5">
-                <span class="mt-0.5 font-bold text-white">&#10003;</span>
-                <span>Pengemudi terlatih dan terverifikasi dengan standar keselamatan tinggi.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-0.5 font-bold text-white">&#10003;</span>
-                <span>Pelacakan rute real-time dan pembayaran non-tunai (QRIS, kartu, e-wallet).</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-0.5 font-bold text-white">&#10003;</span>
-                <span>Tersedia di lebih dari 18 kota besar dan bandara utama di Indonesia.</span>
-              </li>
-            </ul>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0f5aa6]">Travel Guide</span>
+            <h2 class="mt-0.5 text-xl font-bold text-[#0f5aa6] md:text-2xl">Pertanyaan Umum Penumpang</h2>
+            <p class="mt-1 text-xs text-slate-500">Klik pertanyaan di bawah untuk melihat informasi layanan.</p>
+
+            <div class="mt-5 divide-y divide-slate-200 border-y border-slate-200">
+              <div class="py-3.5">
+                <button type="button" class="faq-toggle flex w-full items-center justify-between text-left text-sm font-bold text-slate-800 hover:text-[#0f5aa6]" aria-expanded="true">
+                  <span>Bagaimana cara memesan dengan tarif pasti?</span>
+                  <span class="faq-icon ml-2 text-lg font-bold text-[#0f5aa6]">&minus;</span>
+                </button>
+                <p class="faq-content mt-2 text-xs leading-relaxed text-slate-600">
+                  Gunakan fitur <strong>Fixed Price</strong> di aplikasi MyBluebird sehingga total biaya perjalanan sudah terkunci di awal tanpa terpengaruh kemacetan.
+                </p>
+              </div>
+
+              <div class="py-3.5">
+                <button type="button" class="faq-toggle flex w-full items-center justify-between text-left text-sm font-bold text-slate-800 hover:text-[#0f5aa6]" aria-expanded="false">
+                  <span>Metode pembayaran non-tunai apa saja yang didukung?</span>
+                  <span class="faq-icon ml-2 text-lg font-bold text-[#0f5aa6]">+</span>
+                </button>
+                <p class="faq-content mt-2 hidden text-xs leading-relaxed text-slate-600">
+                  Seluruh armada mendukung pembayaran via <strong>QRIS, kartu kredit/debit, e-wallet (GoPay, OVO, DANA)</strong>, maupun EZPay saat naik dari pangkalan.
+                </p>
+              </div>
+
+              <div class="py-3.5">
+                <button type="button" class="faq-toggle flex w-full items-center justify-between text-left text-sm font-bold text-slate-800 hover:text-[#0f5aa6]" aria-expanded="false">
+                  <span>Bagaimana jika barang tertinggal di dalam taksi?</span>
+                  <span class="faq-icon ml-2 text-lg font-bold text-[#0f5aa6]">+</span>
+                </button>
+                <p class="faq-content mt-2 hidden text-xs leading-relaxed text-slate-600">
+                  Segera hubungi Call Center 24 jam Bluebird atau gunakan riwayat perjalanan di aplikasi MyBluebird dengan menyebutkan nomor lambung armada.
+                </p>
+              </div>
+            </div>
           </div>
-          <a href="contact_us.html"
-            class="mt-6 inline-block rounded-full bg-white px-6 py-2.5 text-center text-xs font-bold text-[#0f5aa6] transition hover:bg-sky-50 focus-visible:ring-2 focus-visible:ring-white">
-            Hubungi &amp; Registrasi &rarr;
-          </a>
+
+          <div class="mt-6 rounded-xl bg-slate-50 p-4">
+            <p class="text-xs font-semibold text-slate-700">Butuh pemesanan korporat atau acara kampus?</p>
+            <a href="contact_us.html"
+              class="mt-3 inline-block w-full rounded-full bg-[#0f5aa6] px-5 py-2.5 text-center text-xs font-bold text-white transition hover:bg-[#0b4a8a]">
+              Hubungi Tim Bluebird &rarr;
+            </a>
+          </div>
         </div>
 
       </section>
@@ -223,7 +376,7 @@
   </footer>
 
   <script>
-    // Mobile Menu Toggle
+    // 1. Mobile Menu Toggle
     const btn = document.getElementById('menu-btn');
     const menu = document.getElementById('menu');
     btn.addEventListener('click', () => {
@@ -237,23 +390,124 @@
       }
     }));
 
-    // Fare Estimator
+    // 2. Fleet Category Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const fleetCards = document.querySelectorAll('.fleet-card');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const selectedCategory = button.dataset.filter;
+
+        filterButtons.forEach(b => {
+          b.className = 'filter-btn rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-sky-50';
+        });
+        button.className = 'filter-btn rounded-full bg-[#0f5aa6] px-4 py-2 text-xs font-bold text-white shadow-sm transition';
+
+        fleetCards.forEach(card => {
+          const match = selectedCategory === 'all' || card.dataset.category === selectedCategory;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // 3. Smart Fare, Split-Bill & Voucher Calculator
     const fleetSelect = document.getElementById('fleet-type');
     const distanceInput = document.getElementById('distance-km');
+    const passengerInput = document.getElementById('passenger-count');
+    const promoInput = document.getElementById('promo-code');
+    const promoFeedback = document.getElementById('promo-feedback');
     const fareOutput = document.getElementById('fare-output');
+    const splitOutput = document.getElementById('split-output');
+    const copyStatus = document.getElementById('copy-status');
+
+    let discountRate = 0;
+    let activePromoName = '';
 
     function updateFare() {
       const selected = fleetSelect.options[fleetSelect.selectedIndex];
       const ratePerKm = Number(selected.value);
       const baseFare = Number(selected.dataset.base);
       const km = Math.max(1, Number(distanceInput.value) || 1);
-      const total = baseFare + (ratePerKm * km);
+      const people = Math.max(1, Number(passengerInput.value) || 1);
+
+      const subtotal = baseFare + (ratePerKm * km);
+      const total = Math.round(subtotal * (1 - discountRate));
+      const perPerson = Math.round(total / people);
+
       fareOutput.textContent = 'Rp ' + total.toLocaleString('id-ID');
+      splitOutput.textContent = `Patungan ${people} orang: Rp ${perPerson.toLocaleString('id-ID')} / orang` +
+        (discountRate > 0 ? ` (Diskon ${Math.round(discountRate * 100)}% aktif)` : '');
     }
+
+    document.querySelectorAll('.select-fleet-btn').forEach(linkBtn => {
+      linkBtn.addEventListener('click', () => {
+        fleetSelect.selectedIndex = Number(linkBtn.dataset.fleetIndex);
+        updateFare();
+        document.getElementById('smart-calculator').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.preset-route').forEach(presetBtn => {
+      presetBtn.addEventListener('click', () => {
+        distanceInput.value = presetBtn.dataset.km;
+        updateFare();
+      });
+    });
+
+    document.getElementById('apply-promo-btn').addEventListener('click', () => {
+      const code = promoInput.value.trim().toUpperCase();
+      if (code === 'UNAI2026') {
+        discountRate = 0.20;
+        activePromoName = 'UNAI2026 (20%)';
+        promoFeedback.textContent = 'Kode UNAI2026 berhasil dipakai! Diskon mahasiswa 20%.';
+        promoFeedback.className = 'mt-1.5 text-xs font-bold text-emerald-700';
+      } else if (code === 'BLUEBIRD10') {
+        discountRate = 0.10;
+        activePromoName = 'BLUEBIRD10 (10%)';
+        promoFeedback.textContent = 'Kode BLUEBIRD10 berhasil dipakai! Diskon 10%.';
+        promoFeedback.className = 'mt-1.5 text-xs font-bold text-emerald-700';
+      } else if (code === '') {
+        discountRate = 0;
+        activePromoName = '';
+        promoFeedback.textContent = 'Belum ada voucher diterapkan.';
+        promoFeedback.className = 'mt-1.5 text-xs font-medium text-slate-600';
+      } else {
+        discountRate = 0;
+        activePromoName = '';
+        promoFeedback.textContent = 'Kode voucher tidak valid. Coba UNAI2026 atau BLUEBIRD10.';
+        promoFeedback.className = 'mt-1.5 text-xs font-bold text-rose-600';
+      }
+      updateFare();
+    });
+
+    document.getElementById('copy-fare-btn').addEventListener('click', async () => {
+      const fleetName = fleetSelect.options[fleetSelect.selectedIndex].text;
+      const summary = `Estimasi Bluebird (${fleetName}, ${distanceInput.value} km): ${fareOutput.textContent} | ${splitOutput.textContent}`;
+      try {
+        await navigator.clipboard.writeText(summary);
+        copyStatus.textContent = 'Ringkasan estimasi berhasil disalin ke clipboard!';
+      } catch {
+        copyStatus.textContent = summary;
+      }
+      setTimeout(() => { copyStatus.textContent = ''; }, 3500);
+    });
 
     fleetSelect.addEventListener('change', updateFare);
     distanceInput.addEventListener('input', updateFare);
-    document.getElementById('calc-fare-btn').addEventListener('click', updateFare);
+    passengerInput.addEventListener('input', updateFare);
+
+    // 4. FAQ Accordion
+    document.querySelectorAll('.faq-toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const content = toggle.nextElementSibling;
+        const icon = toggle.querySelector('.faq-icon');
+        const isHidden = content.classList.toggle('hidden');
+        toggle.setAttribute('aria-expanded', String(!isHidden));
+        icon.textContent = isHidden ? '+' : '\u2212';
+      });
+    });
+
+    updateFare();
   </script>
 </body>
 </html>
